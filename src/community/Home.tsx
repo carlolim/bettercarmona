@@ -1,5 +1,6 @@
 import { ArrowRight, ExternalLink as ExternalLinkIcon, FileText, Phone } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
+import { isBotBaitPath } from '../lib/bot-bait';
 import { useTitle } from '../lib/use-title';
 import { BarangayFinder } from './BarangayFinder';
 import { HOME_LINKS_CHECKED_ON, HOME_OFFICIAL_SITES, HOME_SERVICES, type HomeLink } from './data/home-links';
@@ -113,13 +114,34 @@ function LinkGrid({ items }: { items: HomeLink[] }) {
 }
 
 export function CommunityNotFound() {
+  const { pathname } = useLocation();
   const { t, path } = useLocale();
+  if (isBotBaitPath(pathname)) return <CommunityBotBait />;
   return (
     <>
       <div id="main-content" tabIndex={-1} className="site-content community-content">
         <main className="main community-page">
           <PageHero title={t('notFound.message')} breadcrumb={[{ label: t('nav.home'), to: '/' }]} />
           <div className="page">
+            <p className="state"><Link to={path('/')}>{t('notFound.homeLink')}</Link></p>
+          </div>
+        </main>
+      </div>
+      <SiteFooter />
+    </>
+  );
+}
+
+/** What vulnerability scanners get at /.env, /wp-login.php and the like, still inside the site's layout. */
+function CommunityBotBait() {
+  const { t, path } = useLocale();
+  return (
+    <>
+      <div id="main-content" tabIndex={-1} className="site-content community-content">
+        <main className="main community-page">
+          <PageHero title={t('notFound.baitTitle')} breadcrumb={[{ label: t('nav.home'), to: '/' }]} />
+          <div className="page">
+            <img className="bot-bait" src="/images/trollface.png" width={347} height={288} alt={t('notFound.baitAlt')} />
             <p className="state"><Link to={path('/')}>{t('notFound.homeLink')}</Link></p>
           </div>
         </main>

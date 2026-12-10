@@ -497,3 +497,6 @@
   .ordinance-text { padding: 18px 16px; }
   .home-ordinances { padding: 20px; }
 }
+
+/* White card behind it: the line art is black on transparent and would vanish in the dark theme. */
+.bot-bait { display: block; box-sizing: border-box; max-width: 100%; height: auto; margin: 32px auto 0; padding: 16px; background: #fff; border-radius: 12px; }

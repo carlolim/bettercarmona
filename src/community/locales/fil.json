@@ -219,7 +219,9 @@
   },
   "notFound": {
     "message": "Walang ganitong page.",
-    "homeLink": "Pumunta sa home page"
+    "homeLink": "Pumunta sa home page",
+    "baitTitle": "Nice try.",
+    "baitAlt": "Nakangising troll face"
   },
   "chat": {
     "launcher": "Magtanong sa BetterCarmona AI",
