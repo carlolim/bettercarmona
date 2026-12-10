@@ -218,7 +218,9 @@
   },
   "notFound": {
     "message": "This page does not exist.",
-    "homeLink": "Go to the home page"
+    "homeLink": "Go to the home page",
+    "baitTitle": "Nice try.",
+    "baitAlt": "A grinning troll face"
   },
   "chat": {
     "launcher": "Ask BetterCarmona AI",
